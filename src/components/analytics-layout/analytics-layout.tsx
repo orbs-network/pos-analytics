@@ -4,9 +4,8 @@ import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { api } from 'services/api';
 import { SupportedLanguage } from 'global/types';
-import { OVERVIEW_STATUS_LINK } from 'global/variables';
 import { renewalLabels } from 'screens/overview/renewal-labels';
-import { fetchNetworkStatus, NetworkStatus, RootNodeHealth } from 'screens/overview/root-node-health';
+import { fetchNetworkStatus, NetworkStatus } from 'screens/overview/root-node-health';
 import { fetchOrbsPrice, OrbsPrice, ORBS_PRICE_CACHE_KEY } from 'screens/overview/orbs-price';
 import 'screens/overview/renewal.scss';
 
@@ -99,20 +98,15 @@ export function AnalyticsLayout({ children }: { children: React.ReactNode }) {
     const [networkStatus, setNetworkStatus] = useState<NetworkStatus | null>(null);
     const [statusLoading, setStatusLoading] = useState(true);
     const [statusRetry, setStatusRetry] = useState(0);
-    const [rootNodeHealth, setRootNodeHealth] = useState<Exclude<RootNodeHealth, null> | 'checking' | 'unavailable'>(
-        'checking'
-    );
     useEffect(() => {
         let mounted = true;
         const refresh = async () => {
             if (mounted) {
-                setRootNodeHealth('checking');
                 setStatusLoading(true);
             }
             const status = await fetchNetworkStatus();
             if (mounted) {
                 setNetworkStatus(status);
-                setRootNodeHealth(status?.health ?? 'unavailable');
                 setStatusLoading(false);
             }
         };
@@ -222,27 +216,6 @@ export function AnalyticsLayout({ children }: { children: React.ReactNode }) {
                     <footer className="rn-links">
                         <a href="https://staking.orbs.network" target="_blank" rel="noopener noreferrer">
                             {label('guardianList', 'Guardians list')}{' '}
-                            <span className="rn-external-arrow" aria-hidden="true">
-                                ↗
-                            </span>
-                        </a>
-                        <a
-                            href={OVERVIEW_STATUS_LINK}
-                            data-health={rootNodeHealth}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            title={
-                                rootNodeHealth === 'checking'
-                                    ? 'Checking Root Node Health…'
-                                    : rootNodeHealth === 'unavailable'
-                                    ? 'Unable to retrieve Root Node Health. This does not indicate a network outage.'
-                                    : 'Root Node Health only. GOOD means Green; it does not guarantee all Orbs services are healthy.'
-                            }
-                        >
-                            <i aria-hidden="true" />
-                            <span role="status" aria-live="polite">
-                                Status: {rootNodeHealth}
-                            </span>{' '}
                             <span className="rn-external-arrow" aria-hidden="true">
                                 ↗
                             </span>

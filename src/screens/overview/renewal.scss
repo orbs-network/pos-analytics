@@ -727,19 +727,6 @@
         letter-spacing: normal;
         transform: none;
     }
-    .rn-links a[data-health='DEGRADED'] i {
-        background: #f59e0b;
-    }
-    .rn-links a[data-health='checking'] i,
-    .rn-links a[data-health='unavailable'] i {
-        background: var(--rn-muted);
-    }
-    .rn-links i {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: #10b981;
-    }
     .rn-error {
         padding: 16px;
         border: 1px solid var(--rn-border);
