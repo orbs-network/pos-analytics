@@ -64,14 +64,19 @@ Under setting of repository go to the github pages section and choose the branch
 
 <img src="https://analyticsinsight.b-cdn.net/wp-content/uploads/2022/03/Polygon-MATIC-amp-Terra-LUNA-Price-Drop-Bitgert-Surge-To.jpeg" alt="drawing" width="200"/>
 
-## Polygon network support
-As of march 29 2022, Orbs network supports both ETH and Polygon network.
+## Configuration notes
 
-Staking and reward claiming is now cheaper and faster using the L2 Polygon netwrok.
+Existing primary endpoints remain the defaults. Fallback settings are optional and must be supplied at build time if needed:
 
-Analytics UI also supports both
+- REACT_APP_SUBGRAPH_ETH_ALT
+- REACT_APP_SUBGRAPH_POLYGON_ALT
+- REACT_APP_MAINNET_RPC_ALT
+- REACT_APP_POLYGON_RPC_ALT
+- REACT_APP_COINGECKO_API_KEY_ALT
 
-Network selector is on the left in a dropdown underneath the logo.
+The primary CoinGecko key variable is REACT_APP_COINGECKO_API_KEY (renamed from REACT_APP_COINGECKO_DEMO_API_KEY). The optional CoinGecko fallback key uses the same Demo API endpoint.
+
+REACT_APP_* values are embedded in the frontend bundle and are visible to browsers. These settings must not contain server-only secrets.
 
 
 
